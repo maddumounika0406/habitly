@@ -1,113 +1,48 @@
 
-// Habitly - Week 2
-
-// 1. Store habits in an array
 let habits = [
-    {
-        id: 1,
-        name: "Drink Water",
-        emoji: "💧",
-        streak: 7,
-        completed: false
-    },
-    {
-        id: 2,
-        name: "Reading",
-        emoji: "📚",
-        streak: 5,
-        completed: false
-    },
-    {
-        id: 3,
-        name: "Exercise",
-        emoji: "🏃",
-        streak: 3,
-        completed: false
-    },
-    {
-        id: 4,
-        name: "Meditation",
-        emoji: "🧘",
-        streak: 4,
-        completed: false
-    },
-    {
-        id: 5,
-        name: "Coding",
-        emoji: "💻",
-        streak: 9,
-        completed: false
-    }
+    { id: 1, name: "Drink Water", emoji: "💧", streak: 7, completed: false },
+    { id: 2, name: "Reading", emoji: "📚", streak: 5, completed: false },
+    { id: 3, name: "Exercise", emoji: "🏃", streak: 3, completed: false },
+    { id: 4, name: "Meditation", emoji: "🧘", streak: 4, completed: false },
+    { id: 5, name: "Coding", emoji: "💻", streak: 9, completed: false }
 ];
 
-// 2. Display habits on the webpage
 function renderHabits() {
-
     const habitList = document.getElementById("habit-list");
 
-    habitList.innerHTML = habits.map(function(habit) {
+    habitList.innerHTML = habits.map(habit => `
+        <div class="habit-card">
+            <h3>${habit.emoji} ${habit.name}</h3>
+            <p>🔥 ${habit.streak} days</p>
+            <p>${habit.completed ? "Completed" : "Not completed"}</p>
+        </div>
+    `).join("");
 
-        return `
-            <article class="habit-card">
-                <div class="habit-emoji">${habit.emoji}</div>
+    document.getElementById("total-habits").textContent = habits.length;
 
-                <h3 class="habit-name">${habit.name}</h3>
-
-                <p class="habit-streak">
-                    🔥 ${habit.streak} days
-                </p>
-
-                <button class="btn" type="button">
-                    Complete
-                </button>
-            </article>
-        `;
-
-    }).join("");
-
+    document.getElementById("completed-today").textContent =
+        habits.filter(habit => habit.completed).length;
 }
 
-// 3. Add a new habit
 function addHabit() {
-
     const input = document.getElementById("habit-input");
+    const name = input.value.trim();
 
-    const habitName = input.value.trim();
-
-    if (habitName === "") {
+    if (name === "") {
         alert("Please enter a habit name!");
         return;
     }
 
-    const newHabit = {
+    habits.push({
         id: Date.now(),
-        name: habitName,
+        name: name,
         emoji: "🌱",
         streak: 0,
         completed: false
-    };
-
-    habits.push(newHabit);
-
-    input.value = "";
-
-    renderHabits();
-
-}
-
-// 4. Connect the Add Habit button
-document.getElementById("add-habit-btn")
-    .addEventListener("click", addHabit);
-
-// 5. Allow adding habits by pressing Enter
-document.getElementById("habit-input")
-    .addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-            addHabit();
-        }
-
     });
 
-// Display initial habits
+    input.value = "";
+    renderHabits();
+}
+
 renderHabits();
