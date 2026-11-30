@@ -210,3 +210,42 @@ header p {
 
 }
 
+/* Add Habit Form */
+.add-habit-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.add-habit-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.add-habit-form button {
+    padding: 12px 18px;
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-habit-form button:hover {
+    background-color: #246b45;
+}
+
+@media (max-width: 480px) {
+    .add-habit-form {
+        flex-direction: column;
+    }
+
+    .add-habit-form button {
+        width: 100%;
+    }
+}
+
