@@ -36,3 +36,23 @@ const habits = [
     completed: false
   }
 ];
+
+function renderHabits() {
+  const habitList = document.getElementById("habit-list");
+
+  habitList.innerHTML = habits.map(function(habit) {
+    return `
+      <article class="habit-card">
+        <div class="habit-emoji">${habit.emoji}</div>
+        <h3 class="habit-name">${habit.name}</h3>
+        <p class="habit-streak">🔥 ${habit.streak} days</p>
+        <button class="btn" type="button">
+          Complete
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+renderHabits();
+
